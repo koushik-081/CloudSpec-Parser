@@ -50,6 +50,7 @@ class CloudWorkloadSpec(BaseModel):
         """Structured cloud deployment specification extracted from messy text."""
 
         workload_name: str = Field(description="Short kebab-case or readable name for the workload.")
+        environment: Environment = Field(default=Environment.UNKNOWN)
         region: str | None = Field(default=None, description="Cloud region or city if mentioned.")
         nodes: list[ComputeNodeSpec] = Field(default_factory=list)
         managed_services: list[ManagedServiceSpec] = Field(default_factory=list)
